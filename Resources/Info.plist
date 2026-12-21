@@ -2,19 +2,33 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>Notch-Erweiterung für MacBook</string>
-    <key>CFBundleDisplayName</key><string>Notch-Erweiterung für MacBook</string>
-    <key>CFBundleExecutable</key><string>MeinNotch</string>
-    <key>CFBundleIdentifier</key><string>local.meinnotch.app</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.1.0</string>
-    <key>CFBundleVersion</key><string>1</string>
-    <key>LSMinimumSystemVersion</key><string>14.0</string>
-    <key>LSUIElement</key><true/>
-    <key>NSCalendarsFullAccessUsageDescription</key><string>Zeigt deine nächsten Termine in der Notch.</string>
-    <key>NSAppleEventsUsageDescription</key><string>Zeigt das laufende Lied und steuert die Wiedergabe.</string>
-    <key>NSDocumentsFolderUsageDescription</key><string>Legt Dateien aus der Notch in „Dokumente“ ab.</string>
-    <key>NSDownloadsFolderUsageDescription</key><string>Legt Dateien aus der Notch in „Downloads“ ab.</string>
-    <key>NSDesktopFolderUsageDescription</key><string>Legt Dateien aus der Notch auf dem Schreibtisch ab.</string>
+	<key>CFBundleDisplayName</key>
+	<string>Notch-Erweiterung für MacBook</string>
+	<key>CFBundleExecutable</key>
+	<string>MeinNotch</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.meinnotch.app</string>
+	<key>CFBundleName</key>
+	<string>Notch-Erweiterung für MacBook</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.1</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Zeigt das laufende Lied und steuert die Wiedergabe.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Zeigt deine nächsten Termine in der Notch.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Legt Dateien aus der Notch auf dem Schreibtisch ab.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Legt Dateien aus der Notch in „Dokumente“ ab.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Legt Dateien aus der Notch in „Downloads“ ab.</string>
 </dict>
 </plist>
