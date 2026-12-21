@@ -1,4 +1,4 @@
-# Bauplan: Notch App selber gemacht
+# Bauplan: Notch-Erweiterung für MacBook
 
 ## Loslegen
 1. `./run.sh` ausführen und mit der Maus an die Notch fahren.

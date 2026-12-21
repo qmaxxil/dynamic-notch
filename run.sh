@@ -6,7 +6,7 @@
 # ./run.sh snapshot   Bilder aller Module nach build/snapshots schreiben
 set -euo pipefail
 cd "$(dirname "$0")"
-APP="$PWD/build/Notch App selber gemacht.app"
+APP="$PWD/build/Notch-Erweiterung für MacBook.app"
 BIN="$APP/Contents/MacOS/MeinNotch"
 
 # Ohne Xcode fehlt dem SDK ab macOS 27 das Makro-Plugin für @State. Das 26er-SDK braucht es nicht.
@@ -14,7 +14,8 @@ SDK_ARGS=()
 SDK26=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk
 if ! xcodebuild -version >/dev/null 2>&1 && [ -d "$SDK26" ]; then SDK_ARGS=(--sdk "$SDK26"); fi
 
-stop() { pkill -f "$BIN" 2>/dev/null || true; }
+# Über den Programmnamen, weil „ü“ im Pfad anders kodiert sein kann als im Skript.
+stop() { pkill -x MeinNotch 2>/dev/null || true; }
 
 build() {
     swift build -c release ${SDK_ARGS[@]+"${SDK_ARGS[@]}"}

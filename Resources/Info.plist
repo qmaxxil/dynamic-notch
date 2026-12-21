@@ -2,8 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>Notch App selber gemacht</string>
-    <key>CFBundleDisplayName</key><string>Notch App selber gemacht</string>
+    <key>CFBundleName</key><string>Notch-Erweiterung für MacBook</string>
+    <key>CFBundleDisplayName</key><string>Notch-Erweiterung für MacBook</string>
     <key>CFBundleExecutable</key><string>MeinNotch</string>
     <key>CFBundleIdentifier</key><string>local.meinnotch.app</string>
     <key>CFBundlePackageType</key><string>APPL</string>

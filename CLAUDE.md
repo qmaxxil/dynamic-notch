@@ -1,4 +1,4 @@
-# Notch App selber gemacht
+# Notch-Erweiterung für MacBook
 
 So heißt die App für den Nutzer. `MeinNotch` ist nur der interne Name (Target, Programmdatei, Datenordner) und bleibt, damit Einstellungen und Freigaben erhalten bleiben.
 
@@ -8,7 +8,7 @@ Antworte auf Deutsch. UI-Texte sind deutsch.
 ## Befehle
 - `./run.sh` baut und startet die App, `./run.sh stop` beendet sie
 - `./run.sh test` prüft die Datei-Aktionen (PDF, ZIP, Verkleinern, Kopieren) mit Testdateien
-- `"build/Notch App selber gemacht.app/Contents/MacOS/MeinNotch" --zeige dateien` hält die Notch mit einem Tab offen
+- `"build/Notch-Erweiterung für MacBook.app/Contents/MacOS/MeinNotch" --zeige dateien` hält die Notch mit einem Tab offen
 - `./run.sh snapshot` rendert die geschlossene Notch und jedes Modul nach `build/snapshots/*.png`
 
 Nach Änderungen an Datei-Aktionen: `./run.sh test`. Nach jeder UI-Änderung: `./run.sh snapshot` ausführen und die PNGs ansehen, bevor du „fertig“ sagst.

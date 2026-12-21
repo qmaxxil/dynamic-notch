@@ -1,4 +1,4 @@
-# Notch App selber gemacht
+# Notch-Erweiterung für MacBook
 
 **Die schwarze Notch am MacBook wird endlich nützlich**: Musik, Dateien, Kalender, Zwischenablage und Timer, genau dort, wo sonst nur die Kamera sitzt.
 
@@ -42,7 +42,7 @@ Die fertige App gibt es unter **[Releases](../../releases)**:
 
 | System | Datei |
 | --- | --- |
-| macOS 14 oder neuer, Apple Silicon (M1 bis M5) | `Notch-App-selber-gemacht-…-mac-arm64.zip` |
+| macOS 14 oder neuer, Apple Silicon (M1 bis M5) | `Notch-Erweiterung-MacBook-…-mac-arm64.zip` |
 
 Auf Intel-Macs bitte [selbst bauen](#selbst-bauen). Die App ist für MacBooks mit Notch gedacht. Auf Bildschirmen ohne Notch erscheint sie als kleine schwarze Leiste oben in der Mitte.
 
@@ -53,7 +53,7 @@ Die App ist nicht kostenpflichtig bei Apple signiert. Deshalb warnt macOS einmal
 1. ZIP öffnen und die App in **Programme** ziehen.
 2. Meldet macOS, die App sei „beschädigt“ oder „nicht verifiziert“, einmal im Terminal ausführen:
    ```bash
-   xattr -cr "/Applications/Notch App selber gemacht.app"
+   xattr -cr "/Applications/Notch-Erweiterung für MacBook.app"
    ```
    Danach normal öffnen.
 3. macOS fragt nach und nach um Erlaubnis, immer erst dann, wenn du eine Funktion zum ersten Mal benutzt: Musik-App steuern, Kalender, Ordner. Einfach erlauben.
@@ -85,7 +85,7 @@ Voraussetzung: macOS 14 oder neuer und die Xcode Command Line Tools (`xcode-sele
 ./run.sh snapshot   # Bilder aller Tabs nach build/snapshots
 ```
 
-Die App landet in `build/Notch App selber gemacht.app`. `run.sh` nimmt das macOS-26-SDK der Command Line Tools, falls es da ist.
+Die App landet in `build/Notch-Erweiterung für MacBook.app`. `run.sh` nimmt das macOS-26-SDK der Command Line Tools, falls es da ist.
 
 Aufbau und Regeln für Änderungen stehen in [`CLAUDE.md`](CLAUDE.md), Ideen für später in [`BAUPLAN.md`](BAUPLAN.md). Ein neuer Tab ist eine Datei in `Sources/MeinNotch/Module/`. `TimerModule.swift` ist eine gute Vorlage.
 

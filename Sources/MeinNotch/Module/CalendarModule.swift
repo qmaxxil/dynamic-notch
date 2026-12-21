@@ -227,7 +227,7 @@ private struct CalendarModuleView: View {
     private var connect: some View {
         VStack(spacing: 12) {
             Text(module.status == .notDetermined ? "Zeigt deinen Kalender mit Tag, Woche und Monat"
-                 : "Kalender ist nicht freigegeben. Erlaube „Notch App selber gemacht“ unter Kalender.")
+                 : "Kalender ist nicht freigegeben. Erlaube „Notch-Erweiterung für MacBook“ unter Kalender.")
                 .font(.system(size: 13, weight: .medium)).multilineTextAlignment(.center)
             Button(module.status == .notDetermined ? "Kalender verbinden" : "Systemeinstellungen öffnen") { module.requestAccess() }
                 .buttonStyle(PillButtonStyle())
