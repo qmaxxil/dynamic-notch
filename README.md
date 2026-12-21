@@ -30,7 +30,7 @@ Dazu kurz neben der Kamera, ohne eigenen Tab:
 Weitere Regeln:
 
 - Die Notch merkt sich den zuletzt geöffneten Tab.
-- Oben in der Menüleiste gibt es ein kleines Symbol. Dort lässt sich der Start beim Anmelden einschalten, das Glas zwischen milchig und ganz klar umstellen, und die App beenden.
+- Über das Zahnrad oben rechts in der Notch (oder das kleine Symbol in der Menüleiste) lässt sich der Start beim Anmelden einschalten, das Glas zwischen milchig und ganz klar umstellen, und die App beenden.
 - Im Leerlauf braucht die App praktisch keine Rechenleistung (0 % CPU, etwa 50 MB Speicher).
 - „Transparenz reduzieren“ in den Bedienungshilfen wird beachtet.
 

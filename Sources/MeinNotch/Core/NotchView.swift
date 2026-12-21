@@ -124,6 +124,17 @@ struct NotchView: View {
                 Text(model.isDropping ? "Loslassen auf …" : model.selected?.title ?? "")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.white.opacity(0.6))
+                // Einstellungen auch hier, weil das Menüleisten-Symbol hinter der Notch verschwinden kann.
+                Button { AppMenu.show() } label: {
+                    Image(systemName: "gearshape.fill")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.45))
+                        .frame(width: 22, height: 22)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .help("Einstellungen")
+                .accessibilityLabel("Einstellungen")
             }
             .padding(.horizontal, 18)
             .frame(height: max(model.notchSize.height, 32))

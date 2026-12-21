@@ -1,6 +1,15 @@
 import AppKit
 import ServiceManagement
 
+/// Dasselbe Menü wie am Menüleisten-Symbol, aufrufbar über das Zahnrad in der Notch.
+@MainActor
+enum AppMenu {
+    static var menu: NSMenu?
+    static func show() {
+        menu?.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+    }
+}
+
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var controller: NotchController?
@@ -29,6 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(withTitle: "Notch-Erweiterung für MacBook beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         statusItem = item
+        AppMenu.menu = menu
     }
 
     func menuWillOpen(_ menu: NSMenu) {
