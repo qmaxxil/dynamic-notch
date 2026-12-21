@@ -97,7 +97,7 @@ final class MusicModule: ObservableObject, NotchModule {
             return LiveActivity(
                 priority: 8,
                 left: AnyView(ArtworkView(image: artwork, size: 22, radius: 5).opacity(0.6)),
-                right: AnyView(Image(systemName: "pause.fill").foregroundStyle(.white.opacity(0.7)))
+                right: AnyView(Image(systemName: "play.fill").foregroundStyle(.white.opacity(0.7)))
             )
         }
         return LiveActivity(

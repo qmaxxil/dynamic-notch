@@ -23,6 +23,13 @@ enum AudioOutput {
         return type == kAudioDeviceTransportTypeBluetooth || type == kAudioDeviceTransportTypeBluetoothLE
     }
 
+    /// Bluetooth-Kopfhörer oder Kopfhörer an der Buchse des Macs.
+    static func isHeadphones(_ device: AudioObjectID) -> Bool {
+        if isBluetooth(device) { return true }
+        let source = value(device, kAudioDevicePropertyDataSource, kAudioDevicePropertyScopeOutput, default: UInt32(0)) ?? 0
+        return source == 0x6864_706E // 'hdpn'
+    }
+
     static func name(_ device: AudioObjectID) -> String {
         var address = address(kAudioObjectPropertyName)
         var name: Unmanaged<CFString>?

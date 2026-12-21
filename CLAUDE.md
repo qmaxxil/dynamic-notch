@@ -28,8 +28,8 @@ Glaseffekt, Hover, Klicks und Drag & Drop zeigt der Snapshot nicht: dafür `./ru
 2. In `AppModules.all` eintragen
 3. Bei jeder Änderung von `live` `onLiveChange?()` aufrufen
 
-Live-Prioritäten: Termin startet 100, AirPods-Akku unter 20 % 95 (8 s, gelesen nur bei Verbindung und alle 20 Min), Lautstärke 90 (1,6 s), Timer/Lerntimer 50, Musik 30, Download 20, pausierte Musik 8, Ablage 5.
-Module ohne Tab (`showsTab = false`): `VolumeModule`, `AirPodsModule`, `DownloadsModule`. Helligkeit gibt es nicht: dafür gibt es keine öffentliche Schnittstelle.
+Live-Prioritäten: Termin startet 100, AirPods-Akku unter 20 % 95 (8 s, gelesen nur bei Verbindung und alle 20 Min), Laut-Warnung Kopfhörer über 80 % 85 (3 s), Timer/Lerntimer 50, Musik 30, Download 20, pausierte Musik 8, Ablage 5.
+Module ohne Tab (`showsTab = false`): `LoudnessModule`, `AirPodsModule`, `DownloadsModule`. Helligkeit gibt es nicht: dafür gibt es keine öffentliche Schnittstelle.
 
 ## Design
 Schwarz nur in der Kamerazeile, darunter dichtes, milchiges Liquid Glass ohne Tönung (`glassEffect(.regular)`, vor macOS 26 `ultraThinMaterial`). Im Menü wählbar: ganz klares Glas ohne Unschärfe (`black.opacity(0.22)`, heller Rand, Schatten unter der Schrift). Einstellung `glasGanzKlar`. Kein Glas auf Glas:

@@ -200,8 +200,16 @@ enum SelfTest {
             pods.evaluate(.init(left: 80, right: 18, case_: 50))
             check("AirPods: meldet erst unter 20 % und nur einmal", quietWhenFull && warnsLow && pods.live == nil)
             check("AirPods: nur alle 20 Minuten auslesen", AirPodsModule.interval == 1200)
-            check("Lautstärke: passendes Symbol", VolumeModule.symbol(level: 0, muted: false) == "speaker.slash.fill"
-                && VolumeModule.symbol(level: 0.5, muted: false) == "speaker.wave.2.fill" && VolumeModule.symbol(level: 0.9, muted: true) == "speaker.slash.fill")
+            let loudness = LoudnessModule(watch: false)
+            loudness.evaluate(volume: 0.9, headphones: false)
+            let speakersQuiet = loudness.live == nil
+            loudness.evaluate(volume: 0.75, headphones: true)
+            let underLimitQuiet = loudness.live == nil
+            loudness.evaluate(volume: 0.85, headphones: true)
+            let warns = loudness.live?.priority == 85
+            loudness.clearPreview()
+            loudness.evaluate(volume: 0.9, headphones: true)
+            check("Laut-Warnung: nur mit Kopfhörern über 80 %, nur einmal", speakersQuiet && underLimitQuiet && warns && loudness.live == nil)
             let downloads = root.appending(path: "downloads")
             try FileManager.default.createDirectory(at: downloads.appending(path: "film.mp4.download"), withIntermediateDirectories: true)
             let noDownload = DownloadsModule.progress(in: root.appending(path: "leer")) == nil

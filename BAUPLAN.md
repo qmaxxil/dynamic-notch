@@ -31,7 +31,7 @@ Vergleiche: [macnotch.io](https://macnotch.io/compare/best-mac-notch-apps) und [
 - **Kalender:** Tag, Woche und Monat, Beitreten-Knopf, Countdown ab 5 Minuten vorher
 - **Zwischenablage:** letzte 12 Texte, Bilder und Screenshots im 4er-Raster, bleibt nach Neustart, erst nach dem Einschalten
 - **Timer:** kurze Timer und Lerntimer (25/5, nach 4 Runden 15), läuft immer neben der Kamera mit
-- **Ohne Tab, nur neben der Kamera:** Lautstärke, AirPods-Akku unter 20 % (alle 20 Min gelesen, nur wenn verbunden), Safari-Downloads
+- **Ohne Tab, nur neben der Kamera:** Warnung bei Kopfhörern über 80 %, AirPods-Akku unter 20 % (alle 20 Min gelesen, nur wenn verbunden), Safari-Downloads
 - Dichtes Liquid Glass oder ganz klares Glas (Menüleisten-Symbol), letzter Tab wird gemerkt, Start beim Anmelden, Kopieren oder Verschieben umschaltbar
 
 Bewusst weggelassen: KI-Verbrauch und Speicheranzeige (Code liegt nicht mehr im Projekt), Wetter, Spiegel, Notizen, Helligkeit (keine öffentliche Schnittstelle).

@@ -30,10 +30,10 @@ enum Snapshot {
             try write(view, to: folder.appending(path: "geschlossen-lerntimer.png"))
             timer.stop()
         }
-        if let volume = first(VolumeModule.self) {
-            volume.show(level: 0.6, muted: false)
-            try write(view, to: folder.appending(path: "geschlossen-lautstaerke.png"))
-            volume.clearPreview()
+        if let loud = first(LoudnessModule.self) {
+            loud.evaluate(volume: 0.88, headphones: true)
+            try write(view, to: folder.appending(path: "geschlossen-laut.png"))
+            loud.clearPreview()
         }
         if let airpods = first(AirPodsModule.self) {
             airpods.preview(.init(left: 64, right: 17, case_: 80))

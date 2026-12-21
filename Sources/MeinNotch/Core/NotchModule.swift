@@ -32,6 +32,6 @@ extension NotchModule {
 enum AppModules {
     static func all() -> [NotchModule] {
         [MusicModule(), FilesModule(), CalendarModule(), ClipboardModule(), TimerModule(),
-         VolumeModule(), AirPodsModule(), DownloadsModule()]
+         LoudnessModule(), AirPodsModule(), DownloadsModule()]
     }
 }

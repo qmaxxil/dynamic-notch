@@ -54,7 +54,7 @@ enum SampleData {
         for text in ["Termin Freitag 14 Uhr", "IBAN bitte per Mail", "Danke dir!", "Hauptstraße 12, Berlin", "Kapitel 3 lesen", "git status", "Passt, bis gleich", "Milch, Eier, Brot", "https://www.apple.com/de/", "Bis morgen um 9 Uhr!"] { clipboard.insert(.text(text)) }
         clipboard.insert(.image(image(width: 300, height: 200)))
         AirPodsBattery.shared.battery = .init(left: 64, right: 17, case_: 80)
-        return [music, files, calendar, clipboard, timer, VolumeModule(watch: false), AirPodsModule(watch: false),
+        return [music, files, calendar, clipboard, timer, LoudnessModule(watch: false), AirPodsModule(watch: false),
                 DownloadsModule(folder: folder, watch: false)]
     }
 }

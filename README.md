@@ -23,7 +23,7 @@ Fahr mit der Maus an die Notch, dann klappt sie auf. Fährst du weg, schließt s
 
 Dazu kurz neben der Kamera, ohne eigenen Tab:
 
-- **Lautstärke**, wenn du lauter oder leiser machst
+- **Kleine Warnung**, wenn du mit Kopfhörern lauter als 80 % hörst
 - **AirPods-Akku**, wenn links, rechts oder das Case unter 20 % fällt
 - **Safari-Downloads** mit Prozent
 
