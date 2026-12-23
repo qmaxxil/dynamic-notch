@@ -55,6 +55,13 @@ struct Track: Equatable {
     var shuffle: Bool?
     var repeatMode: RepeatMode?
 
+    /// Klein über dem Titel: woher der Ton kommt, bei Safari mit Seite.
+    var source: String {
+        if player == .music { return "Apple Music" }
+        guard player == .safari, let tab, let host = URL(string: tab.url)?.host() else { return player.name }
+        return "Safari · " + host.replacingOccurrences(of: "www.", with: "")
+    }
+
     func position(at date: Date) -> Double {
         let value = isPlaying ? position + date.timeIntervalSince(measuredAt) : position
         return min(max(value, 0), max(duration, 0))
@@ -226,6 +233,19 @@ final class MusicModule: ObservableObject, NotchModule {
         return next
     }
 
+    /// Was gezeigt wird: Spielt etwas, das. Sonst bleibt die angezeigte Quelle, solange sie noch einen Titel hat,
+    /// damit Pause und wieder Play dieselbe Quelle steuern. Erst danach der zuletzt gespielte Player.
+    nonisolated static func pick(_ answers: [Player: Track], order: [Player], shown: Player?, lastPlayed: [Player: Date]) -> Track? {
+        if let playing = order.lazy.compactMap({ answers[$0] }).first(where: \.isPlaying) { return playing }
+        if let shown, let same = answers[shown] { return same }
+        var best: Track?
+        for player in order {
+            guard let next = answers[player] else { continue }
+            if best == nil || playedLater(player, than: best!.player, lastPlayed: lastPlayed, current: shown) { best = next }
+        }
+        return best
+    }
+
     /// Der zuletzt gespielte Player gewinnt. Ohne Angaben bleibt der gerade angezeigte.
     nonisolated static func playedLater(_ player: Player, than other: Player, lastPlayed: [Player: Date], current: Player?) -> Bool {
         let mine = lastPlayed[player], theirs = lastPlayed[other]
@@ -251,8 +271,8 @@ final class MusicModule: ObservableObject, NotchModule {
             return
         }
         let isPlaying = state == "Playing"
-        // Ein pausierter Player verdrängt keinen, der gerade spielt.
-        if !isPlaying, let track, track.isPlaying, track.player != player { return }
+        // Ein pausierter Player verdrängt nie die angezeigte Quelle, auch wenn die selbst pausiert ist.
+        if !isPlaying, let track, track.player != player { return }
         guard let title = info["Name"] as? String else { return }
         let milliseconds = (info["Duration"] ?? info["Total Time"]) as? NSNumber
         set(Track(
@@ -282,7 +302,6 @@ final class MusicModule: ObservableObject, NotchModule {
     }
 
     private func refreshOnce() async {
-        var paused: Track?
         let players = Player.allCases.filter { $0.isRunning && ($0 != .safari || safariIsOn) }
         // Alle Player gleichzeitig fragen: Safari braucht manchmal Sekunden und soll die Musik-App nicht aufhalten.
         var answers: [Player: Track] = [:]
@@ -292,20 +311,13 @@ final class MusicModule: ObservableObject, NotchModule {
             }
             for await (player, next) in group { answers[player] = next }
         }
-        for player in players {
-            guard let next = answers[player] else { continue }
-            if next.isPlaying {
-                set(next)
-                await loadArtwork(for: next)
-                return
-            }
-            if paused == nil || Self.playedLater(player, than: paused!.player, lastPlayed: lastPlayed, current: track?.player) { paused = next }
-        }
-        if let paused {
-            set(paused)
-            await loadArtwork(for: paused)
-        } else if let track, !track.player.isRunning
-                    || (track.player == .safari && Self.shouldClearSafari(misses: safariMisses, hasAudio: SafariMedia.webKitPlaysAudio())) {
+        let next = Self.pick(answers, order: players, shown: track?.player, lastPlayed: lastPlayed)
+        // Ein pausiertes Safari-Video, das kurz nicht gefunden wird, bleibt stehen, bis es sicher weg ist.
+        func safariGone() -> Bool { Self.shouldClearSafari(misses: safariMisses, hasAudio: SafariMedia.webKitPlaysAudio()) }
+        if let next, next.isPlaying || track?.player != .safari || next.player == .safari || safariGone() {
+            set(next)
+            await loadArtwork(for: next)
+        } else if next == nil, let track, !track.player.isRunning || (track.player == .safari && safariGone()) {
             Self.log("Anzeige gelöscht")
             set(nil)
         }
@@ -654,6 +666,10 @@ private struct MusicModuleView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
+                        Text(track.source)
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(.white.opacity(0.5))
+                            .lineLimit(1)
                         Text(track.title).font(.system(size: 17, weight: .semibold)).lineLimit(1)
                         Text(track.artist).font(.system(size: 13)).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
                     }

@@ -33,9 +33,9 @@ enum HoverTuning {
     /// Punkte rund um die Notch, ab denen sie aufgeht.
     static let openMargin: CGFloat = 10
     /// So weit darf die Maus neben die offene Notch, ohne dass das Schließen überhaupt beginnt.
-    static let keepOpenMargin: CGFloat = 50
+    static let keepOpenMargin: CGFloat = 30
     /// So lange bleibt sie danach noch offen. Kommt die Maus zurück, beginnt die Zeit von vorn.
-    static let closeDelay: TimeInterval = 1.5
+    static let closeDelay: TimeInterval = 1
 }
 
 /// Entscheidet, wann die offene Notch zugeht.

@@ -200,6 +200,18 @@ enum SelfTest {
             pods.evaluate(.init(left: 80, right: 18, case_: 50))
             check("AirPods: meldet erst unter 20 % und nur einmal", quietWhenFull && warnsLow && pods.live == nil)
             check("AirPods: nur alle 20 Minuten auslesen", AirPodsModule.interval == 1200)
+            let pausedMusic = Track(player: .music, title: "A", artist: "", isPlaying: false)
+            let pausedSafari = Track(player: .safari, title: "B", artist: "", isPlaying: false)
+            let both: [Player: Track] = [.music: pausedMusic, .safari: pausedSafari]
+            let newerMusic: [Player: Date] = [.music: Date(), .safari: Date().addingTimeInterval(-60)]
+            check("Musik: bei Pause bleibt die angezeigte Quelle",
+                  MusicModule.pick(both, order: [.music, .safari], shown: .safari, lastPlayed: newerMusic)?.player == .safari)
+            var playingMusic = pausedMusic
+            playingMusic.isPlaying = true
+            check("Musik: was spielt, gewinnt",
+                  MusicModule.pick([.music: playingMusic, .safari: pausedSafari], order: [.music, .safari], shown: .safari, lastPlayed: [:])?.player == .music)
+            check("Musik: Quelle mit Seite", Track(player: .safari, title: "", artist: "", isPlaying: false,
+                  tab: SafariMedia.Tab(window: 1, url: "https://www.youtube.com/watch?v=1")).source == "Safari · youtube.com")
             let loudness = LoudnessModule(watch: false)
             loudness.evaluate(volume: 0.9, headphones: false)
             let speakersQuiet = loudness.live == nil
