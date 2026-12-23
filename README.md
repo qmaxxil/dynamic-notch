@@ -4,13 +4,13 @@
 
 Ich bin Student und sitze fast täglich am MacBook. Die Notch oben in der Mitte war für mich lange einfach ein schwarzer Fleck, der Platz in der Menüleiste frisst. Es gibt Apps, die etwas daraus machen, aber die meisten kosten Geld, wollen ein Abo oder machen viel mehr, als ich brauche. Also habe ich mir meine eigene gebaut, zusammen mit [Claude Code](https://claude.com/claude-code): nur die Sachen, die ich wirklich jeden Tag benutze, schlicht und im Apple-Glas-Look. Ich hoffe, sie hilft euch genauso wie mir.
 
-Fahr mit der Maus an die Notch, dann klappt sie auf. Fährst du weg, schließt sie sich nach einem kurzen Moment wieder. Geschlossen bleibt sie ganz schwarz und blockiert die Menüleiste nicht.
+Fahr mit der Maus an die Notch, dann klappt sie auf. Fährst du weg, schließt sie sich nach einer Sekunde wieder. Geschlossen bleibt sie ganz schwarz und blockiert die Menüleiste nicht.
 
 ![Die geschlossene Notch mit laufender Musik](docs/geschlossen.png)
 
 ## Was sie kann
 
-1. **Musik**: Apple Music, Spotify und YouTube in Safari mit Cover, Fortschritt, Pause, Vor/Zurück, Zufall und Wiederholen. Pausierte Musik bleibt stehen. Das zuletzt Gespielte hat Vorrang. Sind AirPods verbunden, steht ihr Akku klein daneben.
+1. **Musik**: Apple Music, Spotify und YouTube in Safari mit Cover, Fortschritt, Pause, Vor/Zurück, Zufall und Wiederholen. Klein über dem Titel steht, woher der Ton kommt, zum Beispiel „Apple Music“ oder „Safari · youtube.com“. Pausierte Musik bleibt stehen, und Play spielt genau dort weiter. Sind AirPods verbunden, steht ihr Akku klein daneben.
    ![Musik](docs/musik.png)
 2. **Ablage**: Zieh Dateien auf die Notch und lass sie auf einem Feld los: AirDrop, Als PDF, Als ZIP, Verkleinern, oder ab in Dokumente, Downloads oder Schreibtisch. Deine Originale werden nie verändert.
    ![Dateien ablegen](docs/ziehen.png)
